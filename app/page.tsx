@@ -1,10 +1,6 @@
-import { SiteHeader } from "@/components/site-header"
-
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-
       <main>
         <section className="relative bg-secondary pb-16 pt-28 text-secondary-foreground md:pb-28 md:pt-40">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -12,7 +8,7 @@ export default function Home() {
               Lorem ipsum dolor sit
             </h1>
             {/* billboard image */}
-            <div className="mt-10 aspect-[16/9] rounded-xl bg-white/10 md:mt-16" />
+            <div className="mt-10 aspect-video rounded-xl bg-white/10 md:mt-16" />
 
             <div className="mt-10 max-w-md">
               <h2 className="text-2xl font-bold uppercase text-primary md:text-3xl">
@@ -55,7 +51,7 @@ export default function Home() {
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {[1, 2, 3].map((n) => (
                 <article key={n}>
-                  <div className="aspect-[3/4] rounded-lg bg-secondary/10" />
+                  <div className="aspect-3/4 rounded-lg bg-secondary/10" />
                   <h3 className="mt-3 text-sm font-semibold uppercase">Lorem ipsum</h3>
                 </article>
               ))}
@@ -79,7 +75,7 @@ export default function Home() {
         </section>
 
         {/* CTA */}
-        <section className="bg-gradient-to-b from-primary-100 to-primary py-20 text-center text-primary-foreground md:py-28">
+        <section className="bg-linear-to-b from-primary-100 to-primary py-20 text-center text-primary-foreground md:py-28">
           <h2 className="mx-auto max-w-2xl px-5 text-3xl font-extrabold uppercase md:text-5xl">
             Lorem ipsum dolor sit
           </h2>
