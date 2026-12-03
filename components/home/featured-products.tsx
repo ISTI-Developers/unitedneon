@@ -12,12 +12,12 @@ const PRODUCTS = [
 
 export function FeaturedProducts() {
   return (
-    <section className="bg-white py-12 text-secondary md:py-20">
+    <section className="relative -mt-px bg-white py-12 text-secondary md:py-20">
       <Container>
         <SectionTag>Lorem ipsum</SectionTag>
-        <div className="mt-3 flex items-center gap-6">
-          <h2 className="text-3xl [text-shadow:2px_3px_1px_rgba(0,0,0,0.20)] font-extrabold uppercase md:text-5xl">Lorem ipsum</h2>
-          <span className="hidden h-px flex-1 bg-secondary/30 md:block" />
+        <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+          <h2 className="text-3xl font-extrabold uppercase md:text-5xl">Lorem ipsum</h2>
+          <span className="h-px w-full bg-secondary/30 md:flex-1" />
         </div>
 
         {/* mobile: 2 + 1 centred | web: 3 in a row */}
