@@ -3,16 +3,30 @@
 import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useState } from "react"
+import { AnimatePresence, LayoutGroup, motion } from "motion/react"
 import { ListIcon } from "@phosphor-icons/react"
 import { usePathname } from "next/navigation"
 
 import { MobileMenu } from "@/components/mobile-menu"
+import { TONE_STYLES, getTone } from "@/lib/header-tone"
 import { NAV_LINKS, isActive } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
+
+  const pageTone = getTone(pathname)
+  const tone = scrolled ? "dark" : pageTone
+  const s = TONE_STYLES[tone]
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : ""
@@ -25,26 +39,39 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <>
-      <header className="absolute inset-x-0 top-0 z-40 pt-2 md:pt-3">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
+    <LayoutGroup>
+      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-2 md:px-5 md:pt-3">
+        <div
+          className={cn(
+            "mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full px-4 transition-[background-color,box-shadow] duration-300 md:h-16 md:px-6",
+            scrolled ? "bg-secondary/90 shadow-lg backdrop-blur-md" : "bg-transparent"
+          )}
+        >
           <Link href="/" aria-label="United Neon home" className="flex items-center">
-            <Image
-                src="/UNAI White Logo.png"
-                alt="United Neon"
-                width={600}
-                height={170}
-                priority
-                quality={90}
-                className="h-8 w-auto md:h-10"
-            />
-            </Link>
-          
+            <AnimatePresence>
+              {!open && (
+                <motion.div
+                  layoutId="unai-logo"
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                >
+                  <Image
+                    src={s.logo}
+                    alt="United Neon"
+                    width={600}
+                    height={170}
+                    priority
+                    className="h-8 w-auto md:h-10"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </Link>
+
           {/* NAVIGATION LINKS */}
           <nav
-             aria-label="Primary"
-             className="hidden items-center gap-1 rounded-full md:flex"
-            >
+            aria-label="Primary"
+            className={cn("hidden items-center gap-1 md:flex")}
+          >
             {NAV_LINKS.map((l) => {
               const active = isActive(pathname, l.href)
               return (
@@ -52,10 +79,10 @@ export function SiteHeader() {
                   key={l.href}
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={cn("px-4 py-2 text-sm font-medium transition-colors", {
-                    "text-primary-100": active,
-                    "text-white hover:text-primary-100" : !active
-                  })}
+                  className={cn(
+                    "px-4 py-2 text-sm font-medium transition-colors",
+                    active ? s.active : s.link
+                  )}
                 >
                   {l.label}
                 </Link>
@@ -64,20 +91,25 @@ export function SiteHeader() {
           </nav>
 
           {/* HAMBURGER (mobile view) */}
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="grid size-10 place-items-center text-white md:hidden"
-          >
-            <ListIcon size={24} />
-          </button>
+          <AnimatePresence>
+            {!open && (
+              <motion.button
+                layoutId="nav-btn"
+                type="button"
+                onClick={() => setOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                className={cn("grid size-10 place-items-center md:hidden", s.icon)}
+              >
+                <ListIcon size={24} />
+              </motion.button>
+            )}
+          </AnimatePresence>
         </div>
       </header>
 
-      <MobileMenu open={open} onClose={() => setOpen(false)} />
-    </>
+      <MobileMenu open={open} onClose={() => setOpen(false)} tone={pageTone} />
+    </LayoutGroup>
   )
 }

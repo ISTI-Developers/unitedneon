@@ -14,7 +14,7 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "United Neon",
+  title: "United Neon Advertising Inc.",
   description: "Billboards, LED and special executions.",
 }
 

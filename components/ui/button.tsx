@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
@@ -18,6 +18,15 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+              // site buttons (pill style)
+              "pill-outline":
+                "border-secondary text-secondary hover:bg-primary hover:text-white hover:border-primary hover:shadow-md hover:shadow-black/30",
+              "pill-outline-light":
+                "border-white/70 text-white hover:bg-primary hover:text-white hover:border-primary hover:shadow-md hover:shadow-black/30",
+              "pill-solid":
+              "border-secondary bg-secondary text-white hover:text-primary-100 hover:border-secondary/60 hover:bg-secondary/85 hover:shadow-md hover:shadow-black/30",
+      category:
+        "bg-clip-border bg-(--cat) text-white hover:brightness-110",
       },
       size: {
         default:
@@ -31,6 +40,9 @@ const buttonVariants = cva(
         "icon-sm":
           "size-8 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md",
         "icon-lg": "size-10",
+        pill: "h-auto rounded-full py-2.5 pl-6 pr-[calc(1.4rem)] text-[0.7rem] font-bold uppercase tracking-wider",
+        "pill-sm": "h-auto rounded-full py-1.5 pl-4 pr-[calc(0.9rem)] text-[0.65rem] font-bold uppercase tracking-wider",
+        "pill-lg": "h-auto rounded-full py-3 pl-8 pr-[calc(1.9rem)] text-sm font-bold uppercase tracking-wider",
       },
     },
     defaultVariants: {
