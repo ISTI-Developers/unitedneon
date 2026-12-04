@@ -18,7 +18,7 @@ export function SiteHeader() {
   const pathname = usePathname()
 
   const pageTone = getTone(pathname)
-  const tone = scrolled ? "dark" : pageTone
+  const tone = pageTone
   const s = TONE_STYLES[tone]
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export function SiteHeader() {
         <div
           className={cn(
             "mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full px-4 transition-[background-color,box-shadow] duration-300 md:h-16 md:px-6",
-            scrolled ? "bg-secondary/90 shadow-lg backdrop-blur-md" : "bg-transparent"
+            scrolled ? s.barScrolled : s.bar
           )}
         >
           <Link href="/" aria-label="United Neon home" className="flex items-center">

@@ -21,8 +21,8 @@ export function HowItWorks() {
       <Image
         src="/IMG_HS3.jpg"
         alt=""
-        fill
-        sizes="100vw"
+        fill sizes="100vw" 
+        unoptimized 
         className="-z-30 object-cover"
       />
       {/* blue tint */}

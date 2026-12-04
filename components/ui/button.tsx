@@ -40,7 +40,7 @@ const buttonVariants = cva(
         "icon-sm":
           "size-8 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md",
         "icon-lg": "size-10",
-        pill: "h-auto rounded-full py-2.5 pl-6 pr-[calc(1.4rem)] text-[0.7rem] font-bold uppercase tracking-wider",
+        pill: "h-auto rounded-full py-2.5 pl-6 pr-[calc(1.4rem)] text-[0.8rem] font-bold uppercase tracking-wider",
         "pill-sm": "h-auto rounded-full py-1.5 pl-4 pr-[calc(0.9rem)] text-[0.65rem] font-bold uppercase tracking-wider",
         "pill-lg": "h-auto rounded-full py-3 pl-8 pr-[calc(1.9rem)] text-sm font-bold uppercase tracking-wider",
       },

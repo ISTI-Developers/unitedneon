@@ -1,16 +1,17 @@
 import Link from "next/link"
+import Image from "next/image"
 
 import { Container } from "@/components/container"
 import { SectionTag } from "@/components/home/section-tag"
 import { Button } from "@/components/ui/button"
 
 const PRODUCTS = [
-  { n: "01", title: "Lorem ipsum", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
-  { n: "02", title: "Lorem ipsum", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
-  { n: "03", title: "Lorem ipsum", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+  { n: "01", title: "Lorem ipsum", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", img: "/PROD1.jpg" },
+  { n: "02", title: "Lorem ipsum", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", img: "/PROD2.jpg" },
+  { n: "03", title: "Lorem ipsum", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", img: "/PROD3.jpg" },
 ]
-
-export function FeaturedProducts() {
+ 
+export function FeaturedProducts() { 
   return (
     <section className="relative -mt-px bg-white py-12 text-secondary md:py-20">
       <Container>
@@ -27,13 +28,27 @@ export function FeaturedProducts() {
               key={p.n}
               className="last:col-span-2 last:mx-auto last:w-[calc(50%-0.5rem)] md:last:col-span-1 md:last:mx-0 md:last:w-auto"
             >
-              {/* swap for <Image fill className="object-cover" /> */}
-              <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-secondary/10" />
-              <div className="mt-3 flex items-baseline justify-between">
-                <h3 className="text-xs font-bold uppercase md:text-sm">{p.title}</h3>
-                <span className="text-xs font-semibold text-primary">{p.n}</span>
+              {/* product image*/}
+              <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-secondary/10">
+                <Image
+                  src={p.img}
+                  alt={p.title}
+                  fill sizes="100vw" 
+                  unoptimized 
+                  className="object-cover 
+                    object-[50%_50%] scale-145 origin-[70%_25%]
+                    md:object-[50%_50%] md:scale-130 md:origin-[70%_10%]"
+                />
               </div>
-              <p className="mt-1 text-[0.65rem] leading-relaxed text-secondary/70 md:text-xs">
+              
+              {/* title + number */}
+              <div className="mt-4 flex items-baseline justify-between">
+                <h3 className="text-base font-bold uppercase md:text-xl">{p.title}</h3>
+                <span className="text-base font-semibold text-primary md:text-xl">{p.n}</span>
+              </div>
+
+              {/* description */}
+              <p className="mt-1 text-[0.65rem] leading-relaxed text-secondary/70 md:text-sm">
                 {p.desc}
               </p>
             </li>

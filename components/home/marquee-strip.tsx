@@ -1,6 +1,6 @@
 const ITEMS = ["Billboards", "LED", "Special Executions"]
 
-// Two identical rows side by side: later, animate the track by -50% and loop (GSAP).
+// 2 identical rows side by side | animate the track by -50% and loop (GSAP) later.
 function Row() {
   return (
     <ul className="flex shrink-0 items-center" aria-hidden="true">
@@ -16,7 +16,7 @@ function Row() {
 
 export function MarqueeStrip() {
   return (
-    <div className="overflow-hidden bg-primary-100 py-2 text-medium font-extrabold uppercase tracking-wide text-secondary md:py-3 md:text-2xl">
+    <div className="overflow-hidden bg-primary-100 py-2 text-base font-extrabold uppercase tracking-wide text-secondary md:py-3 md:text-2xl">
       <p className="sr-only">Billboards, LED, Special Executions</p>
       <div data-marquee-track className="flex w-max whitespace-nowrap">
         <Row />

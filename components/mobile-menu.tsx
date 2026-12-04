@@ -13,17 +13,21 @@ import { cn } from "@/lib/utils"
 type Props = { open: boolean; onClose: () => void; tone: Tone }
 
 const MENU_STYLES = {
-    dark: {
+  dark: {
     backdrop: "bg-secondary/60",
     panel: "border-white/20 bg-secondary/60 backdrop-blur-xl",
     link: "text-white hover:text-primary-100",
     active: "text-primary-100",
+    social: "url(#social-gradient-dark)",
+    socialBorder: "border-primary/75 hover:bg-primary/10",
   },
   light: {
     backdrop: "bg-white/40",
-    panel: "border-secondary/15 bg-white/50",
+    panel: "border-secondary/40 bg-white/60 backdrop-blur-xl",
     link: "text-secondary hover:text-primary",
     active: "text-primary",
+    social: "url(#social-gradient-light)",
+    socialBorder: "border-secondary/30 hover:bg-secondary/5",
   },
 } as const
 
@@ -36,10 +40,18 @@ export function MobileMenu({ open, onClose, tone }: Props) {
     <>
       <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="social-gradient" x1="0" y1="0" x2="1" y2="1">
+          {/* dark tone gradient */}
+          <linearGradient id="social-gradient-dark" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="var(--primary-100)" />
             <stop offset="50%" stopColor="white" />
             <stop offset="100%" stopColor="var(--primary-100)" />
+          </linearGradient>
+
+          {/* light tone gradient */}
+          <linearGradient id="social-gradient-light" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--primary)" />
+            <stop offset="50%" stopColor="var(--secondary)" />
+            <stop offset="100%" stopColor="var(--primary)" />
           </linearGradient>
         </defs>
       </svg>
@@ -136,9 +148,12 @@ export function MobileMenu({ open, onClose, tone }: Props) {
                       aria-label={label}
                       target="_blank"
                       rel="noreferrer"
-                      className="grid size-10 place-items-center rounded-full border border-primary/75 transition-colors hover:bg-primary/10"
+                      className={cn(
+                        "grid size-10 place-items-center rounded-full border transition-colors",
+                        m.socialBorder
+                      )}
                     >
-                      <Icon size={27} weight="fill" color="url(#social-gradient)" />
+                      <Icon size={27} weight="fill" color={m.social} />
                     </a>
                   </li>
                 ))}
