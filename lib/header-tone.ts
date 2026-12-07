@@ -1,7 +1,7 @@
 export type Tone = "dark" | "light"
 
-const LIGHT_PAGES = ["/products", "/history"]
-const DARK_PAGES = ["/", "/site-board", "/about", "/contact"]
+const LIGHT_PAGES = ["/products", "/site-board", "/history"]
+const DARK_PAGES = ["/", "/about", "/contact"]
 
 function matches(pages: string[], pathname: string) {
   return pages.some((p) =>
