@@ -7,13 +7,139 @@ import { usePathname } from "next/navigation"
 import {
   XIcon,
 } from "@phosphor-icons/react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion, Variants } from "motion/react"
 
 import { NAV_LINKS, SOCIAL_LINKS, isActive } from "@/lib/nav"
 import { cn } from "cn"
 
 type Props = { open: boolean; onClose: () => void }
 
+const easeOut = [0.22, 1, 0.36, 1] as const
+const easeIn = [0.4, 0, 1, 1] as const
+
+const menuVariants = {
+  hidden: {
+    opacity: 0,
+    y: -12,
+    scale: 0.98,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.4,
+      ease: easeOut,
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: -10,
+    scale: 0.98,
+    transition: {
+      duration: 0.3,
+      ease: easeIn,
+    },
+  },
+} satisfies Variants
+
+const navVariants = {
+  hidden: {
+    paddingTop: 0,
+    paddingBottom: 0,
+  },
+  visible: {
+    paddingTop: 48,
+    paddingBottom: 48,
+    transition: {
+      duration: 0.4,
+      ease: easeOut,
+      staggerChildren: 0.075,
+    },
+  },
+  exit: {
+    paddingTop: 0,
+    paddingBottom: 0,
+    transition: {
+      duration: 0.25,
+      ease: easeIn,
+      staggerChildren: 0.035,
+      staggerDirection: -1,
+    },
+  },
+} satisfies Variants
+
+const linkVariants = {
+  hidden: {
+    height: 0,
+    opacity: 0,
+    y: 12,
+    filter: "blur(6px)",
+  },
+  visible: {
+    height: "auto",
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      height: {
+        duration: 0.2,
+        ease: easeOut,
+      },
+      opacity: {
+        duration: 0.3,
+        ease: easeOut,
+      },
+      y: {
+        duration: 0.2,
+        ease: easeOut,
+      },
+      filter: {
+        duration: 0.2,
+      },
+    },
+  },
+  exit: {
+    height: 0,
+    opacity: 0,
+    y: -8,
+    filter: "blur(4px)",
+    transition: {
+      duration: 0.2,
+      ease: easeIn,
+    },
+  },
+} satisfies Variants
+
+const socialVariants = {
+  hidden: {
+    height: 0,
+    opacity: 0,
+  },
+  visible: {
+    height: "auto",
+    opacity: 1,
+    transition: {
+      height: {
+        duration: 0.2,
+        ease: easeOut,
+      },
+      opacity: {
+        duration: 0.2,
+        delay: 0.2,
+      },
+      delay: Math.max(0, (NAV_LINKS.length - 1) * 0.075 + 0.3),
+    },
+  },
+  exit: {
+    height: 0,
+    opacity: 0,
+    transition: {
+      duration: 0.2,
+      ease: easeIn,
+    },
+  },
+} satisfies Variants
 export function MobileMenu({ open, onClose }: Props) {
   const pathname = usePathname()
 
@@ -64,28 +190,13 @@ export function MobileMenu({ open, onClose }: Props) {
 
             {/* Menu panel */}
             <motion.div
-              className="absolute inset-x-3 top-3 rounded-3xl border border-white/20 p-6 shadow-2xl"
+              variants={menuVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="absolute inset-x-3 top-3 rounded-3xl border border-white/20 p-6 px-7 shadow-2xl overflow-hidden"
               style={{
                 background: "rgba(255, 255, 255, 0.08)",
-              }}
-              initial={{
-                opacity: 0,
-                y: -20,
-                scale: 0.97,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: -12,
-                scale: 0.98,
-              }}
-              transition={{
-                duration: 0.45,
-                ease: [0.4, 0, 0.2, 1],
               }}
             >
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
@@ -119,47 +230,71 @@ export function MobileMenu({ open, onClose }: Props) {
                 </AnimatePresence>
               </div>
 
-              <nav
+              <motion.nav
+                variants={navVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
                 aria-label="Mobile"
-                className="flex flex-col items-center gap-7 py-12"
+                className="flex flex-col items-start"
               >
-                {NAV_LINKS.map((l) => {
+                {NAV_LINKS.map((l, index) => {
                   const active = isActive(pathname, l.href)
 
                   return (
-                    <Link
+                    <motion.div
                       key={l.href}
-                      href={l.href}
-                      onClick={onClose}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "text-xl font-medium transition-colors",
-                        active
-                          ? "text-primary-100"
-                          : "text-white hover:text-primary-100"
-                      )}
+                      variants={linkVariants}
+                      className="w-full overflow-hidden"
+                      style={{
+                        paddingBottom: index === NAV_LINKS.length - 1 ? 0 : 28,
+                      }}
                     >
-                      {l.label}
-                    </Link>
+                      <Link
+                        href={l.href}
+                        onClick={onClose}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "block text-xl font-medium transition-colors",
+                          active
+                            ? "text-primary-100"
+                            : "text-white hover:text-primary-100"
+                        )}
+                      >
+                        {l.label}
+                      </Link>
+                    </motion.div>
                   )
                 })}
-              </nav>
+              </motion.nav>
 
-              <ul className="flex items-center justify-center gap-5">
-                {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      aria-label={label}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="grid size-10 place-items-center rounded-full border border-primary/75 transition-colors hover:bg-primary/10"
-                    >
-                      <Icon size={27} weight="fill" color="url(#social-gradient)" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <motion.div
+                variants={socialVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="overflow-hidden"
+              >
+                <ul className="flex items-center justify-center gap-5 pt-4">
+                  {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        aria-label={label}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="grid size-10 place-items-center rounded-full border border-primary/75 transition-colors hover:bg-primary/10"
+                      >
+                        <Icon
+                          size={27}
+                          weight="fill"
+                          color="url(#social-gradient)"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
             </motion.div>
           </motion.div>
         )}
