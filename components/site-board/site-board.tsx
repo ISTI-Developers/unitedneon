@@ -58,9 +58,14 @@ export function SiteBoard() {
   return (
     // white strip on top
     <main className="flex h-dvh flex-col bg-white pt-(--header-h) text-secondary">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-(--header-h) z-40 h-1 bg-linear-to-b from-black/10 to-transparent"
+      />
       <div className="relative min-h-0 flex-1 md:flex md:flex-col">
+      
         {/* controls: over the map on mobile, in their own row on web */}
-        <div className="absolute inset-x-0 top-0 z-20 space-y-2 px-4 pt-3 md:static md:space-y-3 md:px-8 md:pb-4">
+        <div className="absolute inset-x-0 top-0 z-20 space-y-2 px-4 pt-3 md:relative md:space-y-3 md:px-8 md:pb-4">
           <SearchBar
             value={{ where, format: category === "All" ? "" : category, size }}
             onChange={(f) => {

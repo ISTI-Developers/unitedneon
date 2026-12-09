@@ -27,7 +27,7 @@ export function SiteList({ sites, selectedId, onSelect, hint, collapsed }: Props
       </ul>
       )}
       {!collapsed && sites.length === 0 && (
-        <p className="mt-6 text-sm text-secondary/60">No sites in this category yet.</p>
+        <p className="mt-6 text-sm text-secondary/60">No sites match your search.</p>
       )}
     </div>
   )
