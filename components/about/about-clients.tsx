@@ -8,7 +8,7 @@ const SLOTS = Array.from({ length: 10 }, (_, i) => i)
 // white band with soft circles behind a centered heading + a logo grid (swipeable row on mobile).
 export function AboutClients() {
   return (
-    <section className="relative overflow-hidden bg-white py-12 text-secondary md:py-20">
+    <section className="relative overflow-hidden bg-white py-15 text-secondary md:py-25">
       {/* decorative circles */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-6 size-36 rounded-full bg-primary-100/25 md:-left-16 md:-top-10 md:size-72" />
       <div aria-hidden="true" className="pointer-events-none absolute left-30 top-8 size-4 rounded-full bg-primary-100/35 md:left-[22rem] md:top-16 md:size-8" />
@@ -20,7 +20,7 @@ export function AboutClients() {
         </h2>
 
         {/* mobile: 3 col 2 rows */}
-        <ul className="mx-auto mt-8 grid max-w-4xl snap-x snap-mandatory auto-cols-[calc(100%/3)] grid-flow-col grid-rows-2 gap-y-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-14 md:auto-cols-auto md:grid-flow-row md:grid-cols-5 md:grid-rows-none md:gap-y-12 md:overflow-visible">
+        <ul className="mx-auto mt-8 grid max-w-4xl snap-x snap-mandatory auto-cols-[calc(100%/3)] grid-flow-col grid-rows-1 gap-y-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-14 md:auto-cols-auto md:grid-flow-row md:grid-cols-5 md:grid-rows-none md:gap-y-12 md:overflow-visible">
           {SLOTS.map((i) => (
             <li
               key={i}

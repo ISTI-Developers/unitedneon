@@ -33,8 +33,9 @@ const MENU_STYLES = {
 
 export function MobileMenu({ open, onClose, tone }: Props) {
   const pathname = usePathname()
+  const MENU_TONE = { dark: "dark", light: "light", split: "dark", splitAlt: "light" } as const
   const t = TONE_STYLES[tone]
-  const m = MENU_STYLES[tone]
+  const m = MENU_STYLES[MENU_TONE[tone]]
 
   return (
     <>

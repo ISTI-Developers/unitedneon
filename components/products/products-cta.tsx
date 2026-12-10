@@ -30,7 +30,7 @@ export function ProductsCta() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed md:mt-6">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
           </p>
-          <Button asChild variant="pill-solid" size="pill" className="mt-6">
+          <Button asChild variant="pill-solid" size="pill" className="mt-6 shadow-md shadow-black/20">
             <Link href="/site-board">Visit site board</Link>
           </Button>
         </div>

@@ -81,7 +81,9 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "px-4 py-2 text-sm font-medium transition-colors",
-                    active ? s.active : s.link
+                    active
+                      ? (scrolled ? s.activeScrolled : s.active)
+                      : (scrolled ? s.linkScrolled : s.link)
                   )}
                 >
                   {l.label}

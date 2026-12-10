@@ -5,7 +5,7 @@ import { MapPlaceholder } from "@/components/products/map-placeholder"
 // Light-blue band, heading + text on the left, map on the right
 export function ProductsHero() {
   return (
-    <section className="bg-linear-135 border-t-(length:--header-h) border-white from-primary-100 to-primary shadow-[inset_0_6px_16px_-10px_rgba(0,0,0,0.4)] pb-6 pt-10 text-secondary md:pb-8 md:pt-25">
+    <section className="bg-linear-135 from-primary-100 to-primary shadow-[inset_0_6px_16px_-10px_rgba(0,0,0,0.4)] pb-6 pt-20 text-secondary md:pb-8 md:pt-25">
       <Container>
         <div className="grid items-center gap-6 md:grid-cols-2 md:gap-20">
           <div>

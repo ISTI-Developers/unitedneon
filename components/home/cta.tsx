@@ -15,7 +15,7 @@ export function Cta() {
         <p className="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-white/90 md:mt-6 md:text-sm">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
         </p>
-        <Button asChild variant="pill-solid" size="pill-lg" className="mt-8">
+        <Button asChild variant="pill-solid" size="pill-lg" className="mt-8 shadow-md shadow-black/20">
           <Link href="/contact">Contact us</Link>
         </Button>
       </Container>

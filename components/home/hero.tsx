@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { ContactSkyline } from "@/components/contact/contact-skyline"
 
 // Scene colors
 const SKY = "linear-gradient(to bottom, #233345 0%, #233345 30%, #1f3f5b 100%)"
@@ -42,9 +43,10 @@ export function Hero() {
         {/* Far skyline, sitting on the horizon */}
         <div
           data-layer="skyline-far"
-          className="absolute inset-x-0 top-[34%] h-[7%] md:top-[40%] md:h-[6%]"
-          style={{ background: "#1b3650", clipPath: SKYLINE }}
-        />
+          className="absolute inset-x-0 top-[34%] h-[7%] text-[#1b3650] md:top-[40%] md:h-[6%]"
+        >
+          <ContactSkyline stretch className="size-full" />
+        </div>
 
         {/* Road (trapezoid clip + fading gradient) */}
         <div
@@ -86,9 +88,10 @@ export function Hero() {
         {/* Near skyline, bottom edge of the stage */}
         <div
           data-layer="skyline-near"
-          className="absolute inset-x-0 bottom-0 z-[5] h-[5%] md:h-[9%]"
-          style={{ background: "#1a4468", clipPath: SKYLINE }}
-        />
+          className="absolute inset-x-0 bottom-0 z-[5] h-[5%] text-[#1a4468] md:h-[9%]"
+        >
+          <ContactSkyline stretch className="size-full" />
+        </div>
 
         {/* Big billboard with rail */}
         <div
