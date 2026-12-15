@@ -58,7 +58,7 @@ function IntroPanel() {
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <ArrowDownIcon size={19} weight="bold" className="translate-x-0.25 md:translate-x-0"/>
+            <ArrowDownIcon size={19} weight="bold" className="translate-x-0.35 md:translate-x-0"/>
           </motion.span>
           {/* web: right arrow */}
           <motion.span

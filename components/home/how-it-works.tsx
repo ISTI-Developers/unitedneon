@@ -43,7 +43,7 @@ export function HowItWorks() {
             </Button>
           </div>
 
-          <h2 className="col-span-2 mt-3 text-3xl font-extrabold uppercase md:col-span-1 md:text-[clamp(3rem,6vw,5.5rem)] md:leading-none">
+          <h2 className="col-span-2 mt-3 text-3xl [text-shadow:2px_3px_1px_rgba(0,0,0,0.20)] font-extrabold uppercase md:col-span-1 md:text-[clamp(3rem,6vw,5.5rem)] md:leading-none">
             Lorem ipsum?
           </h2>
 
