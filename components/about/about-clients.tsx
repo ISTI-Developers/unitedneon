@@ -1,5 +1,5 @@
 import { ImageSquareIcon } from "@phosphor-icons/react/dist/ssr"
-
+ 
 import { Container } from "@/components/container"
 
 // mobile: one swipeable row (scroll-snap) | Web: 5-column grid | 10 logo slots
