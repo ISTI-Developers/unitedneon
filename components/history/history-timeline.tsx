@@ -30,6 +30,7 @@ function IntroPanel() {
         }}
       >
         <Image
+          data-intro-photo
           src="/IMG_HS3.jpg"
           alt=""
           fill
@@ -42,7 +43,10 @@ function IntroPanel() {
       </div>
 
       <div className="relative grid h-full place-items-center px-8 text-center">
-        <h1 className="max-w-[14ch] text-4xl font-extrabold uppercase leading-[1.05] md:text-[clamp(3rem,5vw,4.5rem)]">
+        <h1
+          data-intro-title
+          className="max-w-[14ch] text-4xl font-extrabold uppercase leading-[1.05] md:text-[clamp(3rem,5vw,4.5rem)]"
+        >
           {HISTORY_INTRO.title}
         </h1>
       </div>
@@ -58,7 +62,7 @@ function IntroPanel() {
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <ArrowDownIcon size={19} weight="bold" className="translate-x-0.35 md:translate-x-0"/>
+            <ArrowDownIcon size={19} weight="bold" className="translate-x-0.35 md:translate-x-0" />
           </motion.span>
           {/* web: right arrow */}
           <motion.span
@@ -80,9 +84,10 @@ function IntroPanel() {
 
 export function HistoryTimeline() {
   const root = useRef<HTMLElement>(null)
+  const fadeRef = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const carRef = useRef<HTMLDivElement>(null)
-  const [carKind, setCarKind] = useState<CarKind | null>(null)                        // null = intro (no car yet)
+  const [carKind, setCarKind] = useState<CarKind | null>(null) // null = intro (no car yet)
 
   useGSAP(
     () => {
@@ -90,7 +95,7 @@ export function HistoryTimeline() {
       const el = track.current
       if (!section || !el) return
 
-      // which era is under the car right now?
+      // the era under the car is at now
       const updateCar = () => {
         const car = carRef.current
         if (!car) return
@@ -105,19 +110,44 @@ export function HistoryTimeline() {
       const mm = gsap.matchMedia()
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // entrance: while the section scrolls up into place (before it pins), the photo zooms out a bit and the title slides up
+        gsap.from("[data-intro-photo]", {
+          scale: 1.25,
+          ease: "none",
+          scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true },
+        })
+        gsap.from("[data-intro-title]", {
+          y: 80,
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: { trigger: section, start: "top 85%", end: "top 20%", scrub: true },
+        })
+
+        // the blue cover dissolves while the section scrolls up into place
+        gsap.fromTo(
+          fadeRef.current,
+          { opacity: 1 },
+          {
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true },
+          }
+        )
+
+        // MAIN: pin + move the track sideways
         const distance = () => el.scrollWidth - section.clientWidth
         gsap.to(el, {
           x: () => -distance(),
           ease: "none",
-          onUpdate: updateCar,                           // runs while the track is actually moving (scrub lags the scroll a bit)
+          onUpdate: updateCar, // runs while the track is actually moving (scrub lags the scroll a bit)
           scrollTrigger: {
             trigger: section,
             start: "top top",
-            end: () => `+=${distance()}`,               // 1px of scroll = 1px of travel
+            end: () => `+=${distance()}`, // 1px of scroll = 1px of travel
             pin: true,
             scrub: 0.6,
             anticipatePin: 1,
-            invalidateOnRefresh: true,                  // re-measure on resize
+            invalidateOnRefresh: true, // re-measure on resize
             onRefresh: updateCar,
           },
         })
@@ -138,7 +168,7 @@ export function HistoryTimeline() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={root} aria-label="Our history" className="relative h-dvh overflow-hidden bg-secondary">
+      <section id="history" ref={root} aria-label="Our history" className="relative h-dvh overflow-hidden bg-secondary">
         <div ref={track} className="relative flex h-full w-max will-change-transform">
           <HistoryBackdrop />
           <IntroPanel />
@@ -146,6 +176,13 @@ export function HistoryTimeline() {
             <EraPanel key={era.id} era={era} />
           ))}
         </div>
+
+        {/* dissolves while the section scrolls in */}
+        <div
+          ref={fadeRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 bg-primary md:bg-[#0a6aa3]"
+        />
 
         {/* the car: it does not travel with the track, move it with left / bottom */}
         <div

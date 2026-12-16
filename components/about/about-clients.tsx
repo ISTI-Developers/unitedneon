@@ -8,7 +8,7 @@ const SLOTS = Array.from({ length: 10 }, (_, i) => i)
 // white band with soft circles behind a centered heading + a logo grid (swipeable row on mobile).
 export function AboutClients() {
   return (
-    <section className="relative overflow-hidden bg-white py-15 text-secondary md:py-25">
+    <section className="relative overflow-hidden bg-white py-25 pb-25 text-secondary md:py-25 md:pb-32">
       {/* decorative circles */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-6 size-36 rounded-full bg-primary-100/25 md:-left-16 md:-top-10 md:size-72" />
       <div aria-hidden="true" className="pointer-events-none absolute left-30 top-8 size-4 rounded-full bg-primary-100/35 md:left-[22rem] md:top-16 md:size-8" />

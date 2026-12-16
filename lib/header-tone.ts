@@ -1,7 +1,7 @@
 export type Tone = "dark" | "light" | "split" | "splitAlt"
 
 const LIGHT_PAGES = ["/site-board", "/about"]
-const DARK_PAGES = ["/", "/history"]
+const DARK_PAGES = ["/"]
 const SPLIT_PAGES = ["/contact"]  
 const SPLIT_ALT_PAGES = ["/products"]  
 

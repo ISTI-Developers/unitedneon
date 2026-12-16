@@ -5,7 +5,6 @@ export const NAV_LINKS = [
   { label: "Products", href: "/products" },
   { label: "Site Board", href: "/site-board" },
   { label: "About", href: "/about" },
-  { label: "History", href: "/history" },
   { label: "Contact Us", href: "/contact" },
 ]
 
