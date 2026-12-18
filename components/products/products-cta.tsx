@@ -18,7 +18,7 @@ export function ProductsCta() {
     <section className="bg-linear-110 from-primary-100 to-primary shadow-[inset_0_12px_16px_-10px_rgba(0,0,0,0.4)] py-12 text-white md:py-20">
       <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
         <MapPlaceholder grid markers={MARKERS} className="aspect-[4/3] md:order-2 md:aspect-[16/10]">
-          <CategoryTabs className="absolute left-3 top-3 z-10" />
+          <CategoryTabs className="absolute inset-x-3 top-3 z-10" />
         </MapPlaceholder>
 
         <div className="md:order-1">

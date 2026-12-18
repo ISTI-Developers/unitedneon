@@ -55,7 +55,7 @@ export function SiteHeader() {
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 >
                   <Image
-                    src={s.logo}
+                    src={scrolled ? s.logoScrolled : s.logo}
                     alt="United Neon"
                     width={600}
                     height={170}
@@ -80,10 +80,9 @@ export function SiteHeader() {
                   href={l.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "px-4 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? (scrolled ? s.activeScrolled : s.active)
-                      : (scrolled ? s.linkScrolled : s.link)
+                    "px-4 py-2 text-sm font-medium transition-opacity hover:opacity-70",
+                    scrolled ? s.linkScrolled : s.link,
+                    active && "font-semibold underline decoration-2 underline-offset-8 hover:opacity-100"
                   )}
                 >
                   {l.label}
@@ -102,7 +101,7 @@ export function SiteHeader() {
                 aria-label="Open menu"
                 aria-expanded={open}
                 aria-controls="mobile-menu"
-                className={cn("grid size-10 place-items-center md:hidden", s.icon)}
+                className={cn("grid size-10 place-items-center md:hidden", scrolled ? s.iconScrolled : s.icon)}
               >
                 <ListIcon size={24} />
               </motion.button>
@@ -111,7 +110,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <MobileMenu open={open} onClose={() => setOpen(false)} tone={pageTone} />
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
     </LayoutGroup>
   )
 }

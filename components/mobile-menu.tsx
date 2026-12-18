@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation"
 import { XIcon } from "@phosphor-icons/react"
 import { AnimatePresence, motion } from "motion/react"
 
-import { TONE_STYLES, type Tone } from "@/lib/header-tone"
+import { TONE_STYLES } from "@/lib/header-tone"
 import { NAV_LINKS, SOCIAL_LINKS, isActive } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 
-type Props = { open: boolean; onClose: () => void; tone: Tone }
+type Props = { open: boolean; onClose: () => void }
 
 const MENU_STYLES = {
   dark: {
@@ -31,11 +31,10 @@ const MENU_STYLES = {
   },
 } as const
 
-export function MobileMenu({ open, onClose, tone }: Props) {
+export function MobileMenu({ open, onClose }: Omit<Props, "tone">) {
   const pathname = usePathname()
-  const MENU_TONE = { dark: "dark", light: "light", split: "dark", splitAlt: "light" } as const
-  const t = TONE_STYLES[tone]
-  const m = MENU_STYLES[MENU_TONE[tone]]
+  const m = MENU_STYLES.dark
+  const logo = TONE_STYLES.dark.logo // always the white logo
 
   return (
     <>
@@ -98,7 +97,7 @@ export function MobileMenu({ open, onClose, tone }: Props) {
               <div className="flex items-start justify-between">
                 <motion.div layoutId="unai-logo">
                   <Image
-                    src={t.logo}
+                    src={logo}
                     alt="United Neon"
                     width={600}
                     height={170}
